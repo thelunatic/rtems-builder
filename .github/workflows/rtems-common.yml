@@ -28,21 +28,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: "Ub-24 gcc + RT-5.1 pc686"
-            cross: "RTEMS-pc686-qemu@5"
-
-          - name: "Ub-24 gcc + RT-5.1 beatnik"
-            cross: "RTEMS-beatnik@5"
-            test: NO
-
-          - name: "Ub-24 gcc + RT-5.1 xilinx_zynq_a9_qemu"
-            cross: "RTEMS-xilinx_zynq_a9_qemu@5"
-            test: NO
-
-          - name: "Ub-24 gcc + RT-5.1 uC5282"
-            cross: "RTEMS-uC5282@5"
-            test: NO
-
           - name: "Ub-24 gcc + RT-6 pc686"
             cross: "RTEMS-pc686-qemu@6"
             arch: i386
