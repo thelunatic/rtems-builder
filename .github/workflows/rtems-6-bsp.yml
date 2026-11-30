@@ -51,13 +51,27 @@ jobs:
         ../source-builder/sb-set-builder --prefix=/opt/rtems/6
         --target=${{ inputs.arch }}-rtems6 --with-rtems-bsp=${{ inputs.arch }}/${{ inputs.bsp }}
         --log=rsb-libbsd.log 6/rtems-libbsd-fb14
+    - name: Build ${{ inputs.bsp }} net-legacy
+      if: inputs.arch == 'm68k'
+      working-directory: rtems-source-builder/rtems
+      run: >
+        ../source-builder/sb-set-builder --prefix=/opt/rtems/6
+        --target=${{ inputs.arch }}-rtems6 --with-rtems-bsp=${{ inputs.arch }}/${{ inputs.bsp }}
+        --log=rsb-net-legacy.log 6/rtems-net-legacy
     - uses: actions/upload-artifact@v7
-      if: failure()
+      if: failure() && inputs.arch != 'm68k'
       with:
         name: rsb-report ${{ inputs.bsp }}-rtems6
         path: |
           rtems-source-builder/rtems/rsb-report-*.txt
           rtems-source-builder/rtems/rsb-libbsd.log
+    - uses: actions/upload-artifact@v7
+      if: failure() && inputs.arch == 'm68k'
+      with:
+        name: rsb-report ${{ inputs.bsp }}-rtems6
+        path: |
+          rtems-source-builder/rtems/rsb-report-*.txt
+          rtems-source-builder/rtems/rsb-net-legacy.log
     - name: Pack toolchain and BSP
       run: tar -C / -cJf ${{ inputs.bsp }}-rtems6.tar.xz opt/rtems/6
     - uses: actions/upload-artifact@v7
