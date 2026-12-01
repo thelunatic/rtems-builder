@@ -97,7 +97,6 @@ jobs:
     - uses: actions/checkout@v7
       with:
         repository: epics-base/epics-base
-        ref: "7.0"
         submodules: true
         path: epics-base
     - uses: actions/download-artifact@v7
